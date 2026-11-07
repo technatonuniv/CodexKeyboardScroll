@@ -4,6 +4,12 @@ All notable changes to Codex Keyboard Scroll are documented here.
 
 ## [Unreleased]
 
+## [2.2.3] - 2026-11-07
+
+### Added
+
+- Show a red crossed-out tray icon when the utility is disabled.
+
 ## [2.2.2] - 2026-11-07
 
 ### Added

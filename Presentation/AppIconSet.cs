@@ -9,20 +9,24 @@ namespace CodexKeyboardScroll
     {
         private const string ActiveResource = "CodexKeyboardScroll.Assets.Active.ico";
         private const string WaitingResource = "CodexKeyboardScroll.Assets.Waiting.ico";
+        private const string DisabledResource = "CodexKeyboardScroll.Assets.Disabled.ico";
 
         internal AppIconSet()
         {
             Active = Load(ActiveResource);
             Waiting = Load(WaitingResource);
+            Disabled = Load(DisabledResource);
         }
 
         internal Icon Active { get; private set; }
         internal Icon Waiting { get; private set; }
+        internal Icon Disabled { get; private set; }
 
         public void Dispose()
         {
             Active.Dispose();
             Waiting.Dispose();
+            Disabled.Dispose();
         }
 
         private static Icon Load(string resourceName)

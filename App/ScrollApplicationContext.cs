@@ -832,7 +832,8 @@ namespace CodexKeyboardScroll
                 HotkeyRetryCount = hotkeyFailureCount,
                 StartupEnabled = startupRegistration.IsEnabled
             }, settings);
-            trayIcon.Icon = mode == ApplicationMode.Reading ? icons.Active : icons.Waiting;
+            trayIcon.Icon = mode == ApplicationMode.Reading
+                ? icons.Active : mode == ApplicationMode.Disabled ? icons.Disabled : icons.Waiting;
             trayIcon.Text = TooltipText(mode);
         }
 

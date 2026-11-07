@@ -80,6 +80,9 @@
     <EmbeddedResource Include="Assets\CodexKeyboardScroll.Waiting.ico">
       <LogicalName>CodexKeyboardScroll.Assets.Waiting.ico</LogicalName>
     </EmbeddedResource>
+    <EmbeddedResource Include="Assets\CodexKeyboardScroll.Disabled.ico">
+      <LogicalName>CodexKeyboardScroll.Assets.Disabled.ico</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

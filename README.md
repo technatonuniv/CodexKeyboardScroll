@@ -23,7 +23,7 @@ The executable is unsigned. Review the source, verify the SHA-256 checksum, or b
 - Provides a modern, high-DPI tray menu with a 0.25–10 scroll-speed scale.
 - Supports manual and opt-in daily update checks through the Service menu.
 - Includes 18 built-in interface languages and follows the Windows display language by default.
-- Uses distinct active and waiting tray icons so the current capture state is visible at a glance.
+- Uses distinct tray icons for active, waiting, and disabled states; the disabled icon has a red slash.
 - Can optionally start with Windows; this is disabled by default.
 - Can optionally work in Claude's desktop Chats and Code tabs through the `Claude` tray-menu switch; this is disabled by default.
 - Can optionally scroll Google Chrome pages with the `Chrome` tray-menu switch, disabled by default.

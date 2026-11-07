@@ -36,7 +36,8 @@ $languageResources = Get-ChildItem -LiteralPath (Join-Path $projectRoot 'Localiz
     }
 $iconResources = @(
     "/resource:$(Join-Path $projectRoot 'Assets\CodexKeyboardScroll.ico'),CodexKeyboardScroll.Assets.Active.ico",
-    "/resource:$(Join-Path $projectRoot 'Assets\CodexKeyboardScroll.Waiting.ico'),CodexKeyboardScroll.Assets.Waiting.ico"
+    "/resource:$(Join-Path $projectRoot 'Assets\CodexKeyboardScroll.Waiting.ico'),CodexKeyboardScroll.Assets.Waiting.ico",
+    "/resource:$(Join-Path $projectRoot 'Assets\CodexKeyboardScroll.Disabled.ico'),CodexKeyboardScroll.Assets.Disabled.ico"
 )
 
 $arguments = @(

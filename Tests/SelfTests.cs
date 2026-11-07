@@ -943,6 +943,21 @@ namespace CodexKeyboardScroll
                 Check(ref failures, icons.Waiting != null);
                 Check(ref failures, icons.Active.Width >= 16);
                 Check(ref failures, icons.Waiting.Width >= 16);
+                Check(ref failures, icons.Disabled != null);
+                Check(ref failures, icons.Disabled.Width >= 16);
+                using (Bitmap disabled = icons.Disabled.ToBitmap())
+                {
+                    bool hasRed = false;
+                    for (int y = 0; y < disabled.Height; y++)
+                    {
+                        for (int x = 0; x < disabled.Width; x++)
+                        {
+                            Color pixel = disabled.GetPixel(x, y);
+                            if (pixel.A > 128 && pixel.R > 180 && pixel.G < 100 && pixel.B < 100) hasRed = true;
+                        }
+                    }
+                    Check(ref failures, hasRed);
+                }
             }
         }
 
