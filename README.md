@@ -73,6 +73,9 @@ question is closed, focus switching returns to the ordinary composer.
 
 ## Tray menu
 
+Left-click the tray icon to enable or disable the utility. Right-click it to open
+the menu, which also contains the enable/disable switch.
+
 The larger high-DPI menu uses modern spacing, colors, and state indicators. Its top line is a compact, read-only summary such as:
 
 ```text

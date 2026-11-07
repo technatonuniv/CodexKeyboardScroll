@@ -64,6 +64,11 @@ namespace CodexKeyboardScroll
                 Visible = true
             };
 
+            trayIcon.MouseClick += delegate(object sender, MouseEventArgs e)
+            {
+                if (e.Button == MouseButtons.Left) ToggleEnabled(!toolEnabled);
+            };
+
             focusToggleTimer = new Timer { Interval = 20 };
             focusToggleTimer.Tick += CompleteFocusToggle;
 

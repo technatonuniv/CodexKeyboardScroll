@@ -4,6 +4,12 @@ All notable changes to Codex Keyboard Scroll are documented here.
 
 ## [Unreleased]
 
+## [2.2.2] - 2026-11-07
+
+### Added
+
+- Enable or disable the utility with a left-click on its tray icon.
+
 ## [2.2.1] - 2026-10-30
 
 ### Fixed
