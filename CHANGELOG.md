@@ -4,6 +4,13 @@ All notable changes to Codex Keyboard Scroll are documented here.
 
 ## [Unreleased]
 
+## [2.3.1] - 2026-12-11
+
+### Fixed
+
+- Toggle the active Shorts player's Play/Pause button directly when Space is pressed.
+- Shorten the tray option to `Shorts in Chrome` and keep the utility checkbox aligned with its label and neighboring checks.
+
 ## [2.3.0] - 2026-12-11
 
 ### Added

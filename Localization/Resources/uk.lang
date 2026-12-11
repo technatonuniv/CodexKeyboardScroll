@@ -7,7 +7,6 @@ MenuClaudeEnabled=Claude
 MenuFocusShortcut=Комбінація для зміни фокуса
 MenuScrollSpeed=Швидкість прокручування: {0}/10
 MenuSpaceScroll=Пробіл прокручує сторінку
-MenuChromeShortsSpace=Пауза й відтворення YouTube Shorts пробілом (Chrome)
 MenuStartWithWindows=Запускати разом із Windows
 MenuLanguage=Мова
 MenuSystemDefault=Системна мова ({0})

@@ -7,7 +7,6 @@ MenuClaudeEnabled=Claude
 MenuFocusShortcut=Pintasan fokus
 MenuScrollSpeed=Kecepatan gulir: {0}/10
 MenuSpaceScroll=Spasi menggulir halaman
-MenuChromeShortsSpace=Jeda dan putar YouTube Shorts dengan Spasi (Chrome)
 MenuStartWithWindows=Mulai bersama Windows
 MenuLanguage=Bahasa
 MenuSystemDefault=Standar sistem ({0})

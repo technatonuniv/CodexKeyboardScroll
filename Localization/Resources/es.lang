@@ -7,7 +7,6 @@ MenuClaudeEnabled=Claude
 MenuFocusShortcut=Atajo de enfoque
 MenuScrollSpeed=Velocidad de desplazamiento: {0}/10
 MenuSpaceScroll=La barra espaciadora desplaza la página
-MenuChromeShortsSpace=Pausar y reanudar YouTube Shorts con la barra espaciadora (Chrome)
 MenuStartWithWindows=Iniciar con Windows
 MenuLanguage=Idioma
 MenuSystemDefault=Predeterminado del sistema ({0})

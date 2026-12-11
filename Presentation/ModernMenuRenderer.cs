@@ -1,4 +1,3 @@
-using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -7,6 +6,7 @@ namespace CodexKeyboardScroll
 {
     internal sealed class ModernMenuRenderer : ToolStripProfessionalRenderer
     {
+        private const int CheckSize = 18;
         private static readonly Color Selection = Color.FromArgb(224, 237, 255);
         private static readonly Color Accent = Color.FromArgb(37, 99, 235);
         private static readonly Color Border = Color.FromArgb(214, 224, 237);
@@ -34,34 +34,21 @@ namespace CodexKeyboardScroll
                     e.Graphics.FillPath(brush, path);
                 }
             }
-
-            // WinForms renders item checks only for checked rows. Draw both states
-            // in the same gutter so the utility switch remains visible when off.
-            if (e.Item.Name == TrayMenuView.UtilityEnabledItemName)
-            {
-                int size = (int)Math.Round(18 * e.Graphics.DpiX / 96);
-                int inset = (int)Math.Round(10 * e.Graphics.DpiX / 96);
-                int x = e.ToolStrip.RightToLeft == RightToLeft.Yes ? e.Item.Width - size - inset : inset;
-                var box = new Rectangle(x, (e.Item.Height - size) / 2, size, size);
-                DrawCheck(e.Graphics, box, ((ToolStripMenuItem)e.Item).Checked);
-            }
         }
 
         protected override void OnRenderItemCheck(ToolStripItemImageRenderEventArgs e)
         {
             if (e.Item.Name == TrayMenuView.UtilityEnabledItemName) return;
-            const int boxSize = 18;
-            int x = e.ImageRectangle.Left + ((e.ImageRectangle.Width - boxSize) / 2);
-            int y = (e.Item.Height - boxSize) / 2;
-            DrawCheck(e.Graphics, new Rectangle(x, y, boxSize, boxSize), true);
+            int x = e.ImageRectangle.Left + ((e.ImageRectangle.Width - CheckSize) / 2);
+            int y = (e.Item.Height - CheckSize) / 2;
+            DrawCheck(e.Graphics, new Rectangle(x, y, CheckSize, CheckSize), true);
         }
 
         private static void DrawCheck(Graphics graphics, Rectangle box, bool isChecked)
         {
-            float scale = box.Width / 18f;
-            using (GraphicsPath path = RoundedRectangle(box, Math.Max(1, (int)Math.Round(5 * scale))))
+            using (GraphicsPath path = RoundedRectangle(box, 5))
             using (var brush = new SolidBrush(isChecked ? Accent : Color.White))
-            using (var pen = new Pen(isChecked ? Color.White : CheckOutline, (isChecked ? 2.2f : 1f) * scale))
+            using (var pen = new Pen(isChecked ? Color.White : CheckOutline, isChecked ? 2.2f : 1f))
             {
                 graphics.SmoothingMode = SmoothingMode.AntiAlias;
                 graphics.FillPath(brush, path);
@@ -72,9 +59,9 @@ namespace CodexKeyboardScroll
                 }
                 graphics.DrawLines(pen, new[]
                 {
-                    new PointF(box.Left + 4 * scale, box.Top + 9 * scale),
-                    new PointF(box.Left + 8 * scale, box.Top + 13 * scale),
-                    new PointF(box.Left + 15 * scale, box.Top + 5 * scale)
+                    new Point(box.Left + 4, box.Top + 9),
+                    new Point(box.Left + 8, box.Top + 13),
+                    new Point(box.Left + 15, box.Top + 5)
                 });
             }
         }
@@ -84,6 +71,12 @@ namespace CodexKeyboardScroll
             // ToolStrip's text rectangle shifts with check and submenu margins. Centering
             // against the full row keeps every label aligned regardless of those margins.
             bool rightToLeft = e.ToolStrip.RightToLeft == RightToLeft.Yes;
+            if (e.Item.Name == TrayMenuView.UtilityEnabledItemName)
+            {
+                Rectangle checkBounds = UtilityCheckBounds(e.TextRectangle, e.Item.Size, rightToLeft);
+                if (!checkBounds.IsEmpty)
+                    DrawCheck(e.Graphics, checkBounds, ((ToolStripMenuItem)e.Item).Checked);
+            }
             TextFormatFlags flags = MenuTextFlags(e.TextFormat, rightToLeft);
             Color textColor = e.Item.Enabled
                 ? e.Item.ForeColor
@@ -100,6 +93,14 @@ namespace CodexKeyboardScroll
                 textBounds,
                 textColor,
                 flags);
+        }
+
+        internal static Rectangle UtilityCheckBounds(Rectangle text, Size row, bool rightToLeft)
+        {
+            const int gap = 11;
+            int x = rightToLeft ? text.Right + gap : text.Left - gap - CheckSize;
+            if (x < 0 || x + CheckSize > row.Width || row.Height < CheckSize) return Rectangle.Empty;
+            return new Rectangle(x, (row.Height - CheckSize) / 2, CheckSize, CheckSize);
         }
 
         internal static TextFormatFlags MenuTextFlags(TextFormatFlags original, bool rightToLeft)

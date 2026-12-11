@@ -70,7 +70,7 @@ for recognizable message fields; other sites may require clicking
 their input field manually. The browser shortcut can override its normal action
 while Chrome support is enabled.
 
-Enable `Space pauses and plays YouTube Shorts (Chrome)` in the tray menu to use
+Enable `Shorts in Chrome` in the tray menu to use
 Space in the Shorts feed. The setting is independent of Chrome scrolling and
 leaves Space alone on ordinary videos and in text fields.
 

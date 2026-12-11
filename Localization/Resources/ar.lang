@@ -7,7 +7,6 @@ MenuClaudeEnabled=Claude
 MenuFocusShortcut=اختصار التركيز
 MenuScrollSpeed=سرعة التمرير: {0}/10
 MenuSpaceScroll=مفتاح المسافة يمرر الصفحة
-MenuChromeShortsSpace=إيقاف وتشغيل YouTube Shorts بمفتاح المسافة في Chrome
 MenuStartWithWindows=البدء مع Windows
 MenuLanguage=اللغة
 MenuSystemDefault=إعداد النظام ({0})

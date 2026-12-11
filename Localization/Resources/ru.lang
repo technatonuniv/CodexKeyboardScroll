@@ -7,7 +7,6 @@ MenuClaudeEnabled=Claude
 MenuFocusShortcut=Сочетание для смены фокуса
 MenuScrollSpeed=Скорость прокрутки: {0}/10
 MenuSpaceScroll=Пробел прокручивает страницу
-MenuChromeShortsSpace=Пауза и воспроизведение Shorts по пробелу (Chrome)
 MenuStartWithWindows=Запускать вместе с Windows
 MenuLanguage=Язык
 MenuSystemDefault=Системный язык ({0})

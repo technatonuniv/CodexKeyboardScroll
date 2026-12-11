@@ -870,19 +870,26 @@ namespace CodexKeyboardScroll
                 var renderer = (ModernMenuRenderer)view.Menu.Renderer;
                 using (var bitmap = new Bitmap(item.Width, item.Height))
                 {
-                    bitmap.SetResolution(96, 96);
+                    bitmap.SetResolution(120, 120);
                     using (Graphics graphics = Graphics.FromImage(bitmap))
                     {
-                        int checkY = (item.Height - 18) / 2 + 3;
+                        var text = new Rectangle(34, 0, item.Width - 40, item.Height);
+                        var render = new ToolStripItemTextRenderEventArgs(graphics, item, item.Text,
+                            text, item.ForeColor, item.Font, TextFormatFlags.Left);
+                        Rectangle box = ModernMenuRenderer.UtilityCheckBounds(text, item.Size, false);
+                        Check(ref failures, box.Left == 5 && box.Right == text.Left - 11 && box.Width == 18);
+                        var rtl = new Rectangle(6, 0, item.Width - 40, item.Height);
+                        Rectangle rtlBox = ModernMenuRenderer.UtilityCheckBounds(rtl, item.Size, true);
+                        Check(ref failures, rtlBox.Left == rtl.Right + 11 && rtlBox.Right == item.Width - 5);
                         state.Mode = ApplicationMode.Disabled;
                         view.UpdateState(state, settings);
-                        renderer.DrawMenuItemBackground(new ToolStripItemRenderEventArgs(graphics, item));
-                        Check(ref failures, !item.Checked && bitmap.GetPixel(19, checkY).ToArgb() == Color.White.ToArgb());
+                        renderer.DrawItemText(render);
+                        Check(ref failures, !item.Checked && bitmap.GetPixel(box.Left + 9, box.Top + 3).ToArgb() == Color.White.ToArgb());
 
                         state.Mode = ApplicationMode.Waiting;
                         view.UpdateState(state, settings);
-                        renderer.DrawMenuItemBackground(new ToolStripItemRenderEventArgs(graphics, item));
-                        Check(ref failures, item.Checked && bitmap.GetPixel(19, checkY).ToArgb()
+                        renderer.DrawItemText(render);
+                        Check(ref failures, item.Checked && bitmap.GetPixel(box.Left + 9, box.Top + 3).ToArgb()
                             == Color.FromArgb(37, 99, 235).ToArgb());
                     }
                 }
@@ -992,6 +999,10 @@ namespace CodexKeyboardScroll
             Check(ref failures, !ChromeShortsContext.IsShortsAddress("https://www.youtube.com.example.org/shorts/a_Bc-def123"));
             Check(ref failures, !ChromeShortsContext.IsShortsAddress("http://www.youtube.com/shorts/a_Bc-def123"));
             Check(ref failures, !ChromeShortsContext.IsShortsAddress(null));
+            Check(ref failures, ChromeShortsContext.IsPlaybackButtonName("Play (K)"));
+            Check(ref failures, ChromeShortsContext.IsPlaybackButtonName("Пауза (K)"));
+            Check(ref failures, !ChromeShortsContext.IsPlaybackButtonName("Mute (M)"));
+            Check(ref failures, !ChromeShortsContext.IsPlaybackButtonName(null));
 
             var settings = new UtilitySettings();
             Check(ref failures, !settings.ChromeShortsSpace);
@@ -1007,7 +1018,7 @@ namespace CodexKeyboardScroll
                 bool enabled = true;
                 view.ChromeShortsSpaceChanged += value => enabled = value;
                 var item = (ToolStripMenuItem)view.Menu.Items["chromeShortsSpaceItem"];
-                Check(ref failures, item.Checked && item.Text == localizer.Text(UiText.MenuChromeShortsSpace));
+                Check(ref failures, item.Checked && item.Text == "Shorts in Chrome");
                 item.PerformClick();
                 Check(ref failures, !item.Checked && !enabled);
                 item.PerformClick();

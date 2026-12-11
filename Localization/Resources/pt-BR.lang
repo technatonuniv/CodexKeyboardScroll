@@ -7,7 +7,6 @@ MenuClaudeEnabled=Claude
 MenuFocusShortcut=Atalho de foco
 MenuScrollSpeed=Velocidade de rolagem: {0}/10
 MenuSpaceScroll=A barra de espaço rola a página
-MenuChromeShortsSpace=Pausar e retomar YouTube Shorts com a barra de espaço (Chrome)
 MenuStartWithWindows=Iniciar com o Windows
 MenuLanguage=Idioma
 MenuSystemDefault=Padrão do sistema ({0})

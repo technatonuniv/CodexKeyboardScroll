@@ -503,14 +503,8 @@ namespace CodexKeyboardScroll
             }
 
             IntPtr window = NativeInput.GetForegroundWindow();
-            if (NativeInput.GetChatApplication(window) != ChatApplication.Chrome
-                || !chromeShorts.CanTogglePlayback(window) || window != NativeInput.GetForegroundWindow())
-            {
-                return false;
-            }
-
-            // YouTube already handles K as Play/Pause in its Shorts player.
-            return NativeInput.ReplayKeyboard(new KeyboardStroke((uint)Keys.K, 0, 0, false, 0));
+            return NativeInput.GetChatApplication(window) == ChatApplication.Chrome
+                && chromeShorts.TryTogglePlayback(window);
         }
 
         private bool HandleKeyboardStroke(KeyboardStroke stroke)

@@ -14,7 +14,6 @@ namespace CodexKeyboardScroll
         MenuFocusShortcut,
         MenuScrollSpeed,
         MenuSpaceScroll,
-        MenuChromeShortsSpace,
         MenuStartWithWindows,
         MenuLanguage,
         MenuSystemDefault,

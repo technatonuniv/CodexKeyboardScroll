@@ -102,6 +102,7 @@ namespace CodexKeyboardScroll
             chromeEnabledItem.ShortcutKeyDisplayString = "Alt+G";
             chromeShortsSpaceItem = CheckItem(settings.ChromeShortsSpace);
             chromeShortsSpaceItem.Name = "chromeShortsSpaceItem";
+            chromeShortsSpaceItem.Text = "Shorts in Chrome";
             shortcutMenu = new ToolStripMenuItem { Name = "shortcutMenu" };
             shortcutItems = new[]
             {
@@ -218,7 +219,6 @@ namespace CodexKeyboardScroll
             enabledItem.Text = localizer.Text(UiText.MenuUtilityEnabled);
             claudeEnabledItem.Text = localizer.Text(UiText.MenuClaudeEnabled);
             chromeEnabledItem.Text = "Chrome";
-            chromeShortsSpaceItem.Text = localizer.Text(UiText.MenuChromeShortsSpace);
             shortcutMenu.Text = localizer.Text(UiText.MenuFocusShortcut);
             speedMenu.Text = localizer.Format(
                 UiText.MenuScrollSpeed,

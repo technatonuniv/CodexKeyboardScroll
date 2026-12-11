@@ -7,7 +7,6 @@ MenuClaudeEnabled=Claude
 MenuFocusShortcut=포커스 단축키
 MenuScrollSpeed=스크롤 속도: {0}/10
 MenuSpaceScroll=스페이스바로 페이지 스크롤
-MenuChromeShortsSpace=스페이스바로 YouTube Shorts 일시중지 및 재생 (Chrome)
 MenuStartWithWindows=Windows 시작 시 실행
 MenuLanguage=언어
 MenuSystemDefault=시스템 기본값 ({0})
