@@ -46,8 +46,10 @@ namespace CodexKeyboardScroll
             TestUpdateSchedule(ref failures);
             TestDropDownPlacement(ref failures);
             TestTrayMenuEvents(ref failures);
+            TestUtilityEnabledCheckbox(ref failures);
             TestClaudeTrayMenu(ref failures);
             TestChromeSupport(ref failures);
+            TestChromeShortsSpace(ref failures);
             TestStartupRegistration(ref failures);
             TestIconResources(ref failures);
             TestWheelMessagePacking(ref failures);
@@ -856,6 +858,37 @@ namespace CodexKeyboardScroll
             }
         }
 
+        private static void TestUtilityEnabledCheckbox(ref int failures)
+        {
+            var settings = new UtilitySettings();
+            var localizer = new LocalizationManager("en");
+            using (var view = new TrayMenuView(localizer, settings, false))
+            {
+                var item = (ToolStripMenuItem)view.Menu.Items[TrayMenuView.UtilityEnabledItemName];
+                var state = new TrayMenuState { ShortcutText = "Alt+F" };
+                view.Menu.PerformLayout();
+                var renderer = (ModernMenuRenderer)view.Menu.Renderer;
+                using (var bitmap = new Bitmap(item.Width, item.Height))
+                {
+                    bitmap.SetResolution(96, 96);
+                    using (Graphics graphics = Graphics.FromImage(bitmap))
+                    {
+                        int checkY = (item.Height - 18) / 2 + 3;
+                        state.Mode = ApplicationMode.Disabled;
+                        view.UpdateState(state, settings);
+                        renderer.DrawMenuItemBackground(new ToolStripItemRenderEventArgs(graphics, item));
+                        Check(ref failures, !item.Checked && bitmap.GetPixel(19, checkY).ToArgb() == Color.White.ToArgb());
+
+                        state.Mode = ApplicationMode.Waiting;
+                        view.UpdateState(state, settings);
+                        renderer.DrawMenuItemBackground(new ToolStripItemRenderEventArgs(graphics, item));
+                        Check(ref failures, item.Checked && bitmap.GetPixel(19, checkY).ToArgb()
+                            == Color.FromArgb(37, 99, 235).ToArgb());
+                    }
+                }
+            }
+        }
+
         private static void TestLocalization(ref int failures)
         {
             var localizer = new LocalizationManager("en");
@@ -946,6 +979,39 @@ namespace CodexKeyboardScroll
                 Check(ref failures, item.Checked && enabled && changes == 1);
                 item.PerformClick();
                 Check(ref failures, !item.Checked && !enabled && changes == 2);
+            }
+        }
+
+        private static void TestChromeShortsSpace(ref int failures)
+        {
+            Check(ref failures, ChromeShortsContext.IsShortsAddress("https://www.youtube.com/shorts/a_Bc-def123?feature=share"));
+            Check(ref failures, ChromeShortsContext.IsShortsAddress("https://youtube.com/shorts/a_Bc-def123/"));
+            Check(ref failures, !ChromeShortsContext.IsShortsAddress("https://www.youtube.com/watch?v=a_Bc-def123"));
+            Check(ref failures, !ChromeShortsContext.IsShortsAddress("https://www.youtube.com/shorts/"));
+            Check(ref failures, !ChromeShortsContext.IsShortsAddress("https://www.youtube.com/shorts/a_Bc-def123/more"));
+            Check(ref failures, !ChromeShortsContext.IsShortsAddress("https://www.youtube.com.example.org/shorts/a_Bc-def123"));
+            Check(ref failures, !ChromeShortsContext.IsShortsAddress("http://www.youtube.com/shorts/a_Bc-def123"));
+            Check(ref failures, !ChromeShortsContext.IsShortsAddress(null));
+
+            var settings = new UtilitySettings();
+            Check(ref failures, !settings.ChromeShortsSpace);
+            UtilitySettings.Apply(settings, "ChromeShortsSpace", "true");
+            Check(ref failures, settings.ChromeShortsSpace && !settings.ChromeEnabled);
+            Check(ref failures, settings.Serialize().Contains("ChromeShortsSpace=True"));
+            UtilitySettings.Apply(settings, "ChromeShortsSpace", "invalid");
+            Check(ref failures, settings.ChromeShortsSpace);
+
+            var localizer = new LocalizationManager("en");
+            using (var view = new TrayMenuView(localizer, settings, false))
+            {
+                bool enabled = true;
+                view.ChromeShortsSpaceChanged += value => enabled = value;
+                var item = (ToolStripMenuItem)view.Menu.Items["chromeShortsSpaceItem"];
+                Check(ref failures, item.Checked && item.Text == localizer.Text(UiText.MenuChromeShortsSpace));
+                item.PerformClick();
+                Check(ref failures, !item.Checked && !enabled);
+                item.PerformClick();
+                Check(ref failures, item.Checked && enabled);
             }
         }
 

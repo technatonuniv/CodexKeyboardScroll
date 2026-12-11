@@ -7,6 +7,7 @@ MenuClaudeEnabled=Claude
 MenuFocusShortcut=फ़ोकस शॉर्टकट
 MenuScrollSpeed=स्क्रॉल गति: {0}/10
 MenuSpaceScroll=स्पेस कुंजी पृष्ठ को स्क्रॉल करती है
+MenuChromeShortsSpace=स्पेस से YouTube Shorts रोकें या चलाएँ (Chrome)
 MenuStartWithWindows=Windows के साथ शुरू करें
 MenuLanguage=भाषा
 MenuSystemDefault=सिस्टम डिफ़ॉल्ट ({0})

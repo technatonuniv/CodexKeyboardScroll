@@ -9,6 +9,7 @@ namespace CodexKeyboardScroll
 {
     internal sealed class TrayMenuView : IDisposable
     {
+        internal const string UtilityEnabledItemName = "enabledItem";
         private readonly LocalizationManager localizer;
         private readonly ContextMenuStrip menu;
         private readonly Font menuFont;
@@ -25,6 +26,7 @@ namespace CodexKeyboardScroll
         private readonly ToolStripMenuItem enabledItem;
         private readonly ToolStripMenuItem claudeEnabledItem;
         private readonly ToolStripMenuItem chromeEnabledItem;
+        private readonly ToolStripMenuItem chromeShortsSpaceItem;
         private readonly ToolStripMenuItem shortcutMenu;
         private readonly ToolStripMenuItem speedMenu;
         private readonly ToolStripMenuItem spaceScrollItem;
@@ -92,11 +94,14 @@ namespace CodexKeyboardScroll
             });
 
             enabledItem = CheckItem(true);
+            enabledItem.Name = UtilityEnabledItemName;
             claudeEnabledItem = CheckItem(settings.ClaudeEnabled);
             claudeEnabledItem.Name = "claudeEnabledItem";
             chromeEnabledItem = CheckItem(settings.ChromeEnabled);
             chromeEnabledItem.Name = "chromeEnabledItem";
             chromeEnabledItem.ShortcutKeyDisplayString = "Alt+G";
+            chromeShortsSpaceItem = CheckItem(settings.ChromeShortsSpace);
+            chromeShortsSpaceItem.Name = "chromeShortsSpaceItem";
             shortcutMenu = new ToolStripMenuItem { Name = "shortcutMenu" };
             shortcutItems = new[]
             {
@@ -138,6 +143,7 @@ namespace CodexKeyboardScroll
                 enabledItem,
                 claudeEnabledItem,
                 chromeEnabledItem,
+                chromeShortsSpaceItem,
                 new ToolStripSeparator(),
                 shortcutMenu,
                 speedMenu,
@@ -151,6 +157,7 @@ namespace CodexKeyboardScroll
             enabledItem.Click += delegate { Raise(EnabledChanged, enabledItem.Checked); };
             claudeEnabledItem.Click += delegate { Raise(ClaudeEnabledChanged, claudeEnabledItem.Checked); };
             chromeEnabledItem.Click += delegate { Raise(ChromeEnabledChanged, chromeEnabledItem.Checked); };
+            chromeShortsSpaceItem.Click += delegate { Raise(ChromeShortsSpaceChanged, chromeShortsSpaceItem.Checked); };
             spaceScrollItem.Click += delegate { Raise(SpaceScrollChanged, spaceScrollItem.Checked); };
             startupItem.Click += delegate { Raise(StartupChanged, startupItem.Checked); };
             automaticUpdatesItem.Click += delegate
@@ -189,6 +196,7 @@ namespace CodexKeyboardScroll
         internal event Action<bool> EnabledChanged;
         internal event Action<bool> ClaudeEnabledChanged;
         internal event Action<bool> ChromeEnabledChanged;
+        internal event Action<bool> ChromeShortsSpaceChanged;
         internal event Action<FocusShortcut> ShortcutChanged;
         internal event Action<decimal> SpeedChanged;
         internal event Action<bool> SpaceScrollChanged;
@@ -210,6 +218,7 @@ namespace CodexKeyboardScroll
             enabledItem.Text = localizer.Text(UiText.MenuUtilityEnabled);
             claudeEnabledItem.Text = localizer.Text(UiText.MenuClaudeEnabled);
             chromeEnabledItem.Text = "Chrome";
+            chromeShortsSpaceItem.Text = localizer.Text(UiText.MenuChromeShortsSpace);
             shortcutMenu.Text = localizer.Text(UiText.MenuFocusShortcut);
             speedMenu.Text = localizer.Format(
                 UiText.MenuScrollSpeed,
@@ -246,6 +255,7 @@ namespace CodexKeyboardScroll
             enabledItem.Checked = state.Mode != ApplicationMode.Disabled;
             claudeEnabledItem.Checked = settings.ClaudeEnabled;
             chromeEnabledItem.Checked = settings.ChromeEnabled;
+            chromeShortsSpaceItem.Checked = settings.ChromeShortsSpace;
             spaceScrollItem.Checked = settings.SpaceScroll;
             startupItem.Checked = state.StartupEnabled;
             automaticUpdatesItem.Checked = settings.AutomaticUpdateChecks;

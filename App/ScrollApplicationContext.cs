@@ -12,6 +12,7 @@ namespace CodexKeyboardScroll
         private readonly StartupRegistration startupRegistration;
         private readonly UpdateCheckService updateCheckService;
         private readonly ComposerLocator composerLocator;
+        private readonly ChromeShortsContext chromeShorts = new ChromeShortsContext();
         private readonly HotkeyWindow hotkeys;
         private readonly KeyboardHook keyboardHook;
         private readonly AppIconSet icons;
@@ -84,7 +85,8 @@ namespace CodexKeyboardScroll
             pollTimer.Start();
 
             int hookError;
-            keyboardHook = new KeyboardHook(HandleKeyboardStroke, HandleKeyboardRelease, out hookError);
+            keyboardHook = new KeyboardHook(HandleKeyboardStroke, HandleKeyboardRelease,
+                TryToggleShortsPlayback, out hookError);
             if (hookError != 0)
             {
                 ShowBalloon(localizer.Format(UiText.ErrorKeyboardHookUnavailable, hookError), ToolTipIcon.Warning);
@@ -115,6 +117,7 @@ namespace CodexKeyboardScroll
             menuView.EnabledChanged += ToggleEnabled;
             menuView.ClaudeEnabledChanged += ToggleClaude;
             menuView.ChromeEnabledChanged += ToggleChrome;
+            menuView.ChromeShortsSpaceChanged += ToggleChromeShortsSpace;
             menuView.ShortcutChanged += ChangeShortcut;
             menuView.SpeedChanged += ChangeSpeed;
             menuView.SpaceScrollChanged += ToggleSpaceBehavior;
@@ -491,6 +494,25 @@ namespace CodexKeyboardScroll
             }
         }
 
+        private bool TryToggleShortsPlayback(KeyboardStroke stroke)
+        {
+            if (!toolEnabled || !settings.ChromeShortsSpace || (stroke.Flags & 0x20) != 0
+                || NativeInput.IsCommandModifierDown() || NativeInput.IsShiftModifierDown(stroke.ShiftDown))
+            {
+                return false;
+            }
+
+            IntPtr window = NativeInput.GetForegroundWindow();
+            if (NativeInput.GetChatApplication(window) != ChatApplication.Chrome
+                || !chromeShorts.CanTogglePlayback(window) || window != NativeInput.GetForegroundWindow())
+            {
+                return false;
+            }
+
+            // YouTube already handles K as Play/Pause in its Shorts player.
+            return NativeInput.ReplayKeyboard(new KeyboardStroke((uint)Keys.K, 0, 0, false, 0));
+        }
+
         private bool HandleKeyboardStroke(KeyboardStroke stroke)
         {
             if (stroke.VirtualKey == 0x47 && (stroke.Flags & 0x20) != 0)
@@ -649,6 +671,13 @@ namespace CodexKeyboardScroll
             SaveSettings();
             IntPtr window = NativeInput.GetForegroundWindow();
             UpdateFocusHotkey(toolEnabled && IsEnabledWindow(window) && CanControlWindow(window));
+            UpdateUi();
+        }
+
+        private void ToggleChromeShortsSpace(bool enabled)
+        {
+            settings.ChromeShortsSpace = enabled;
+            SaveSettings();
             UpdateUi();
         }
 

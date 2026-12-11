@@ -1,3 +1,4 @@
+using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -10,6 +11,7 @@ namespace CodexKeyboardScroll
         private static readonly Color Accent = Color.FromArgb(37, 99, 235);
         private static readonly Color Border = Color.FromArgb(214, 224, 237);
         private static readonly Color Separator = Color.FromArgb(226, 232, 240);
+        private static readonly Color CheckOutline = Color.FromArgb(100, 116, 139);
 
         internal ModernMenuRenderer() : base(new ModernColorTable())
         {
@@ -21,35 +23,58 @@ namespace CodexKeyboardScroll
             if (!e.Item.Selected || !e.Item.Enabled)
             {
                 base.OnRenderMenuItemBackground(e);
-                return;
+            }
+            else
+            {
+                Rectangle bounds = new Rectangle(4, 2, e.Item.Width - 8, e.Item.Height - 4);
+                using (GraphicsPath path = RoundedRectangle(bounds, 7))
+                using (var brush = new SolidBrush(Selection))
+                {
+                    e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+                    e.Graphics.FillPath(brush, path);
+                }
             }
 
-            Rectangle bounds = new Rectangle(4, 2, e.Item.Width - 8, e.Item.Height - 4);
-            using (GraphicsPath path = RoundedRectangle(bounds, 7))
-            using (var brush = new SolidBrush(Selection))
+            // WinForms renders item checks only for checked rows. Draw both states
+            // in the same gutter so the utility switch remains visible when off.
+            if (e.Item.Name == TrayMenuView.UtilityEnabledItemName)
             {
-                e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-                e.Graphics.FillPath(brush, path);
+                int size = (int)Math.Round(18 * e.Graphics.DpiX / 96);
+                int inset = (int)Math.Round(10 * e.Graphics.DpiX / 96);
+                int x = e.ToolStrip.RightToLeft == RightToLeft.Yes ? e.Item.Width - size - inset : inset;
+                var box = new Rectangle(x, (e.Item.Height - size) / 2, size, size);
+                DrawCheck(e.Graphics, box, ((ToolStripMenuItem)e.Item).Checked);
             }
         }
 
         protected override void OnRenderItemCheck(ToolStripItemImageRenderEventArgs e)
         {
+            if (e.Item.Name == TrayMenuView.UtilityEnabledItemName) return;
             const int boxSize = 18;
             int x = e.ImageRectangle.Left + ((e.ImageRectangle.Width - boxSize) / 2);
             int y = (e.Item.Height - boxSize) / 2;
-            Rectangle box = new Rectangle(x, y, boxSize, boxSize);
-            using (GraphicsPath path = RoundedRectangle(box, 5))
-            using (var brush = new SolidBrush(Accent))
-            using (var pen = new Pen(Color.White, 2.2f))
+            DrawCheck(e.Graphics, new Rectangle(x, y, boxSize, boxSize), true);
+        }
+
+        private static void DrawCheck(Graphics graphics, Rectangle box, bool isChecked)
+        {
+            float scale = box.Width / 18f;
+            using (GraphicsPath path = RoundedRectangle(box, Math.Max(1, (int)Math.Round(5 * scale))))
+            using (var brush = new SolidBrush(isChecked ? Accent : Color.White))
+            using (var pen = new Pen(isChecked ? Color.White : CheckOutline, (isChecked ? 2.2f : 1f) * scale))
             {
-                e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-                e.Graphics.FillPath(brush, path);
-                e.Graphics.DrawLines(pen, new[]
+                graphics.SmoothingMode = SmoothingMode.AntiAlias;
+                graphics.FillPath(brush, path);
+                if (!isChecked)
                 {
-                    new Point(box.Left + 4, box.Top + 9),
-                    new Point(box.Left + 8, box.Top + 13),
-                    new Point(box.Left + 15, box.Top + 5)
+                    graphics.DrawPath(pen, path);
+                    return;
+                }
+                graphics.DrawLines(pen, new[]
+                {
+                    new PointF(box.Left + 4 * scale, box.Top + 9 * scale),
+                    new PointF(box.Left + 8 * scale, box.Top + 13 * scale),
+                    new PointF(box.Left + 15 * scale, box.Top + 5 * scale)
                 });
             }
         }

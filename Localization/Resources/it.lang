@@ -7,6 +7,7 @@ MenuClaudeEnabled=Claude
 MenuFocusShortcut=Scorciatoia per lo stato attivo
 MenuScrollSpeed=Velocità di scorrimento: {0}/10
 MenuSpaceScroll=La barra spaziatrice scorre la pagina
+MenuChromeShortsSpace=Metti in pausa e riprendi YouTube Shorts con la barra spaziatrice (Chrome)
 MenuStartWithWindows=Avvia con Windows
 MenuLanguage=Lingua
 MenuSystemDefault=Predefinita di sistema ({0})

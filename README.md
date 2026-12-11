@@ -70,6 +70,10 @@ for recognizable message fields; other sites may require clicking
 their input field manually. The browser shortcut can override its normal action
 while Chrome support is enabled.
 
+Enable `Space pauses and plays YouTube Shorts (Chrome)` in the tray menu to use
+Space in the Shorts feed. The setting is independent of Chrome scrolling and
+leaves Space alone on ordinary videos and in text fields.
+
 When a question is open in Codex, the first shortcut press focuses its answer field, including
 the custom response field beneath suggested options. Press it again to return to the
 transcript. Typing from the transcript also targets the pending answer. Once the
@@ -133,6 +137,7 @@ ScrollSpeed=5
 SpaceScroll=True
 ClaudeEnabled=False
 ChromeEnabled=False
+ChromeShortsSpace=False
 Language=system
 AutomaticUpdateChecks=False
 LastUpdateCheckUtc=

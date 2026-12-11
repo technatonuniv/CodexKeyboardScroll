@@ -13,6 +13,7 @@ namespace CodexKeyboardScroll
         internal bool SpaceScroll = true;
         internal bool ClaudeEnabled;
         internal bool ChromeEnabled;
+        internal bool ChromeShortsSpace;
         internal string LanguageCode = LocalizationManager.SystemLanguageCode;
         internal bool AutomaticUpdateChecks;
         internal DateTime? LastUpdateCheckUtc;
@@ -78,6 +79,11 @@ namespace CodexKeyboardScroll
             {
                 settings.ChromeEnabled = flag;
             }
+            else if (key.Equals("ChromeShortsSpace", StringComparison.OrdinalIgnoreCase)
+                && bool.TryParse(value, out flag))
+            {
+                settings.ChromeShortsSpace = flag;
+            }
             else if (key.Equals("Language", StringComparison.OrdinalIgnoreCase)
                 && !string.IsNullOrWhiteSpace(value))
             {
@@ -137,6 +143,7 @@ namespace CodexKeyboardScroll
                 "SpaceScroll=" + SpaceScroll,
                 "ClaudeEnabled=" + ClaudeEnabled,
                 "ChromeEnabled=" + ChromeEnabled,
+                "ChromeShortsSpace=" + ChromeShortsSpace,
                 "Language=" + LanguageCode,
                 "AutomaticUpdateChecks=" + AutomaticUpdateChecks,
                 "LastUpdateCheckUtc=" + (LastUpdateCheckUtc.HasValue

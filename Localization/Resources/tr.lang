@@ -7,6 +7,7 @@ MenuClaudeEnabled=Claude
 MenuFocusShortcut=Odak kısayolu
 MenuScrollSpeed=Kaydırma hızı: {0}/10
 MenuSpaceScroll=Boşluk tuşu sayfayı kaydırır
+MenuChromeShortsSpace=Boşluk tuşuyla YouTube Shorts’u duraklat ve oynat (Chrome)
 MenuStartWithWindows=Windows ile başlat
 MenuLanguage=Dil
 MenuSystemDefault=Sistem varsayılanı ({0})

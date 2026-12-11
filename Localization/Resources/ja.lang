@@ -7,6 +7,7 @@ MenuClaudeEnabled=Claude
 MenuFocusShortcut=フォーカス切り替えキー
 MenuScrollSpeed=スクロール速度: {0}/10
 MenuSpaceScroll=スペースキーでページをスクロール
+MenuChromeShortsSpace=スペースキーで YouTube Shorts を一時停止・再生（Chrome）
 MenuStartWithWindows=Windows と同時に起動
 MenuLanguage=言語
 MenuSystemDefault=システム既定 ({0})

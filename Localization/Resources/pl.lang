@@ -7,6 +7,7 @@ MenuClaudeEnabled=Claude
 MenuFocusShortcut=Skrót zmiany fokusu
 MenuScrollSpeed=Szybkość przewijania: {0}/10
 MenuSpaceScroll=Spacja przewija stronę
+MenuChromeShortsSpace=Spacja wstrzymuje i wznawia YouTube Shorts (Chrome)
 MenuStartWithWindows=Uruchamiaj z systemem Windows
 MenuLanguage=Język
 MenuSystemDefault=Domyślny systemu ({0})

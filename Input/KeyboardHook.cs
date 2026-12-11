@@ -11,22 +11,29 @@ namespace CodexKeyboardScroll
         private const int WmKeyUp = 0x0101;
         private const int WmSysKeyDown = 0x0104;
         private const int WmSysKeyUp = 0x0105;
+        private const uint VkSpace = 0x20;
         private const uint VkShift = 0x10;
         private const uint VkLeftShift = 0xA0;
         private const uint VkRightShift = 0xA1;
 
         private readonly Func<KeyboardStroke, bool> handler;
         private readonly Func<KeyboardStroke, bool> releaseHandler;
+        private readonly Func<KeyboardStroke, bool> shortsHandler;
         private readonly HookProc hookProc;
         private readonly HashSet<uint> suppressedKeyUps = new HashSet<uint>();
         private IntPtr hook;
         private bool shiftDown;
         private uint shiftVirtualKey;
+        private bool spaceDown;
+        private bool shortsSpaceHeld;
 
-        internal KeyboardHook(Func<KeyboardStroke, bool> handler, Func<KeyboardStroke, bool> releaseHandler, out int win32Error)
+        internal KeyboardHook(Func<KeyboardStroke, bool> handler,
+            Func<KeyboardStroke, bool> releaseHandler,
+            Func<KeyboardStroke, bool> shortsHandler, out int win32Error)
         {
             this.handler = handler;
             this.releaseHandler = releaseHandler;
+            this.shortsHandler = shortsHandler;
             hookProc = HookCallback;
             hook = SetWindowsHookEx(WhKeyboardLl, hookProc, GetModuleHandle(null), 0);
             win32Error = hook == IntPtr.Zero ? Marshal.GetLastWin32Error() : 0;
@@ -59,6 +66,11 @@ namespace CodexKeyboardScroll
                         shiftDown = keyDown ? true : keyUp ? false : shiftDown;
                         shiftVirtualKey = keyDown ? data.VirtualKey : keyUp ? 0 : shiftVirtualKey;
                     }
+                    if (keyUp && data.VirtualKey == VkSpace)
+                    {
+                        spaceDown = false;
+                        shortsSpaceHeld = false;
+                    }
                     if (keyUp && suppressedKeyUps.Remove(data.VirtualKey))
                     {
                         return new IntPtr(1);
@@ -76,7 +88,12 @@ namespace CodexKeyboardScroll
                             data.Flags,
                             shiftDown,
                             shiftVirtualKey);
-                        if (handler(stroke))
+                        if (data.VirtualKey == VkSpace)
+                        {
+                            shortsSpaceHeld = shortsSpaceHeld || (!spaceDown && shortsHandler(stroke));
+                            spaceDown = true;
+                        }
+                        if ((data.VirtualKey == VkSpace && shortsSpaceHeld) || handler(stroke))
                         {
                             // Suppress the matching physical key-up as well as key-down;
                             // otherwise Chromium can observe an unmatched release event.

@@ -4,12 +4,16 @@ All notable changes to Codex Keyboard Scroll are documented here.
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-11
+
 ### Added
 
+- Add an optional Space shortcut for pausing and resuming YouTube Shorts in Chrome.
 - Toggle Chrome support with `Alt+G` while Chrome is active.
 
 ### Fixed
 
+- Show a visible checkbox in both states of the tray menu's utility switch.
 - Preserve the page focus when toggling Chrome support and align the shortcut in the tray menu.
 
 ## [2.2.3] - 2026-11-07

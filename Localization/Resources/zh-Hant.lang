@@ -7,6 +7,7 @@ MenuClaudeEnabled=Claude
 MenuFocusShortcut=焦點切換快速鍵
 MenuScrollSpeed=捲動速度：{0}/10
 MenuSpaceScroll=空白鍵捲動頁面
+MenuChromeShortsSpace=按空白鍵暫停和播放 YouTube Shorts（Chrome）
 MenuStartWithWindows=隨 Windows 啟動
 MenuLanguage=語言
 MenuSystemDefault=系統預設（{0}）
