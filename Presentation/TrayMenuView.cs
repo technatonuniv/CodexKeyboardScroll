@@ -96,6 +96,7 @@ namespace CodexKeyboardScroll
             claudeEnabledItem.Name = "claudeEnabledItem";
             chromeEnabledItem = CheckItem(settings.ChromeEnabled);
             chromeEnabledItem.Name = "chromeEnabledItem";
+            chromeEnabledItem.ShortcutKeyDisplayString = "Alt+G";
             shortcutMenu = new ToolStripMenuItem { Name = "shortcutMenu" };
             shortcutItems = new[]
             {

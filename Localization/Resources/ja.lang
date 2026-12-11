@@ -52,3 +52,7 @@ UpdateFailureHttp=GitHub が HTTP {0} を返しました
 UpdateFailureInvalidResponse=GitHub から無効な応答が返されました
 UpdateFailureUnexpected=予期しない内部エラー
 ErrorOpenLink=既定のブラウザーでリンクを開けませんでした。
+
+ChromeHotkeyEnabled=Chrome の操作を有効にしました
+ChromeHotkeyDisabled=Chrome の操作を無効にしました
+ChromeHotkeyUnavailable=Alt+G を使用できません（Win32 {0}）。自動的に再試行します。

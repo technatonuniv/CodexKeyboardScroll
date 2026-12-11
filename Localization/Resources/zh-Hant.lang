@@ -52,3 +52,7 @@ UpdateFailureHttp=GitHub 傳回了 HTTP {0}
 UpdateFailureInvalidResponse=GitHub 傳回了無效回應
 UpdateFailureUnexpected=未預期的內部錯誤
 ErrorOpenLink=無法在預設瀏覽器中開啟連結。
+
+ChromeHotkeyEnabled=Chrome 控制已啟用
+ChromeHotkeyDisabled=Chrome 控制已停用
+ChromeHotkeyUnavailable=Alt+G 無法使用（Win32 {0}）；將自動重試。

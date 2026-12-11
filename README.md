@@ -59,6 +59,10 @@ time. The same switch covers both **Chats** and **Code** inside the native Claud
 desktop app. Browser tabs and Claude Code running in an external terminal are
 outside its scope.
 
+Press `Alt+G` while Chrome is active to toggle the `Chrome` tray option. The
+setting is saved immediately; the shortcut is released when Chrome is not active.
+The shortcut takes precedence over Chrome features using the same combination.
+
 Enable `Chrome` in the tray menu to use scrolling in Google Chrome. Click the
 scrollable area first to select it, then use the navigation keys. The focus shortcut
 uses the central area if no area has been selected. Composer focus is available

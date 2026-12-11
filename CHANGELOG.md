@@ -4,6 +4,14 @@ All notable changes to Codex Keyboard Scroll are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Toggle Chrome support with `Alt+G` while Chrome is active.
+
+### Fixed
+
+- Preserve the page focus when toggling Chrome support and align the shortcut in the tray menu.
+
 ## [2.2.3] - 2026-11-07
 
 ### Added

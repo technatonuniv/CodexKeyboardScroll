@@ -20,16 +20,19 @@ namespace CodexKeyboardScroll
         private const int PageUpId = 103;
         private const int PageDownId = 104;
         private const int SpaceId = 105;
+        private const int ChromeToggleId = 106;
 
         private readonly Action<ScrollCommand, uint> scrollHandler;
         private readonly Action focusHandler;
+        private readonly Action chromeToggleHandler;
         private readonly List<int> scrollIds = new List<int>();
         private bool disposed;
 
-        internal HotkeyWindow(Action<ScrollCommand, uint> scrollHandler, Action focusHandler)
+        internal HotkeyWindow(Action<ScrollCommand, uint> scrollHandler, Action focusHandler, Action chromeToggleHandler)
         {
             this.scrollHandler = scrollHandler;
             this.focusHandler = focusHandler;
+            this.chromeToggleHandler = chromeToggleHandler;
             FocusToggleText = "Alt+F";
             CreateHandle(new CreateParams
             {
@@ -39,6 +42,7 @@ namespace CodexKeyboardScroll
         }
 
         internal bool IsFocusToggleRegistered { get; private set; }
+        internal bool IsChromeToggleRegistered { get; private set; }
         internal bool FocusToggleUsesAlt { get; private set; }
         internal string FocusToggleText { get; private set; }
         internal bool UsingFallbackShortcut { get; private set; }
@@ -85,6 +89,26 @@ namespace CodexKeyboardScroll
                 FocusToggleUsesAlt = false;
                 UsingFallbackShortcut = false;
             }
+        }
+
+        internal bool EnableChromeToggle(out int error)
+        {
+            if (IsChromeToggleRegistered) { error = 0; return true; }
+            if (!NativeInput.RegisterHotKey(Handle, ChromeToggleId, ModAlt | ModNoRepeat, (uint)Keys.G))
+            {
+                error = Marshal.GetLastWin32Error();
+                return false;
+            }
+            IsChromeToggleRegistered = true;
+            error = 0;
+            return true;
+        }
+
+        internal void DisableChromeToggle()
+        {
+            if (!IsChromeToggleRegistered) return;
+            NativeInput.UnregisterHotKey(Handle, ChromeToggleId);
+            IsChromeToggleRegistered = false;
         }
 
         internal bool EnableScrollingHotkeys(bool captureSpaceFallback, out HotkeyError error)
@@ -143,6 +167,7 @@ namespace CodexKeyboardScroll
             switch (message.WParam.ToInt32())
             {
                 case FocusToggleId: focusHandler(); break;
+                case ChromeToggleId: chromeToggleHandler(); break;
                 case UpId: scrollHandler(ScrollCommand.LineUp, (uint)Keys.Up); break;
                 case DownId: scrollHandler(ScrollCommand.LineDown, (uint)Keys.Down); break;
                 case PageUpId: scrollHandler(ScrollCommand.PageUp, (uint)Keys.PageUp); break;
@@ -160,6 +185,7 @@ namespace CodexKeyboardScroll
             disposed = true;
             DisableScrollingHotkeys();
             DisableFocusToggle();
+            DisableChromeToggle();
             DestroyHandle();
         }
 

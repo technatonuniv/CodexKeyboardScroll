@@ -30,6 +30,8 @@ namespace CodexKeyboardScroll
         private int pendingClickTick;
         private int focusToggleTick;
         private int nextHotkeyRetryTick;
+        private int nextChromeHotkeyRetryTick;
+        private int lastChromeHotkeyWarningTick;
         private int lastHotkeyWarningTick;
         private int hotkeyFailureCount;
         private bool disposed;
@@ -37,6 +39,7 @@ namespace CodexKeyboardScroll
         private IntPtr observedWindow;
         private string observedChromeTitle;
         private IntPtr readingWindow;
+        private IntPtr chromeAltChordWindow;
         private IntPtr focusToggleWindow;
         private IntPtr pendingClickWindow;
         private bool pendingTranscriptFocus;
@@ -51,7 +54,7 @@ namespace CodexKeyboardScroll
             startupRegistration = new StartupRegistration(Application.ExecutablePath);
             updateCheckService = new UpdateCheckService();
             composerLocator = new ComposerLocator();
-            hotkeys = new HotkeyWindow(HandleScrollHotkey, QueueFocusToggle);
+            hotkeys = new HotkeyWindow(HandleScrollHotkey, QueueFocusToggle, ToggleChromeFromHotkey);
             icons = new AppIconSet();
             menuView = new TrayMenuView(localizer, settings, startupRegistration.IsEnabled);
             WireMenuEvents();
@@ -81,7 +84,7 @@ namespace CodexKeyboardScroll
             pollTimer.Start();
 
             int hookError;
-            keyboardHook = new KeyboardHook(HandleKeyboardStroke, out hookError);
+            keyboardHook = new KeyboardHook(HandleKeyboardStroke, HandleKeyboardRelease, out hookError);
             if (hookError != 0)
             {
                 ShowBalloon(localizer.Format(UiText.ErrorKeyboardHookUnavailable, hookError), ToolTipIcon.Warning);
@@ -129,6 +132,7 @@ namespace CodexKeyboardScroll
         {
             IntPtr window = NativeInput.GetForegroundWindow();
             ObserveWindow(window);
+            UpdateChromeToggleHotkey(NativeInput.GetChatApplication(window) == ChatApplication.Chrome);
             bool chatForeground = IsEnabledWindow(window);
             if (chatForeground)
             {
@@ -194,6 +198,7 @@ namespace CodexKeyboardScroll
             string title = NativeInput.GetChatApplication(window) == ChatApplication.Chrome
                 ? NativeInput.WindowTitle(window) : null;
             if (observedWindow == window && string.Equals(observedChromeTitle, title, StringComparison.Ordinal)) return;
+            if (observedWindow != window) chromeAltChordWindow = IntPtr.Zero;
             observedWindow = window;
             observedChromeTitle = title;
             if (title != null) composerLocator.RequestRefresh(window, true);
@@ -227,6 +232,41 @@ namespace CodexKeyboardScroll
                         || NativeInput.GetChatApplication(window) == ChatApplication.Claude)
                 : NativeInput.GetChatApplication(window) != ChatApplication.Claude
                     && WindowLayout.IsTranscriptClick(rect, click);
+        }
+
+        private void UpdateChromeToggleHotkey(bool chromeForeground)
+        {
+            if (!chromeForeground)
+            {
+                hotkeys.DisableChromeToggle();
+                nextChromeHotkeyRetryTick = 0;
+                return;
+            }
+            if (hotkeys.IsChromeToggleRegistered) return;
+            int now = Environment.TickCount;
+            if (nextChromeHotkeyRetryTick != 0 && unchecked(now - nextChromeHotkeyRetryTick) < 0) return;
+            nextChromeHotkeyRetryTick = unchecked(now + 2000);
+            int error;
+            if (hotkeys.EnableChromeToggle(out error))
+            {
+                nextChromeHotkeyRetryTick = 0;
+                return;
+            }
+            if (lastChromeHotkeyWarningTick == 0 || unchecked(now - lastChromeHotkeyWarningTick) >= 30000)
+            {
+                lastChromeHotkeyWarningTick = now;
+                ShowBalloon(localizer.Format(UiText.ChromeHotkeyUnavailable, error), ToolTipIcon.Warning);
+            }
+        }
+
+        private void ToggleChromeFromHotkey()
+        {
+            // Registration is scoped to Chrome, but foreground can change before delivery.
+            IntPtr window = NativeInput.GetForegroundWindow();
+            if (NativeInput.GetChatApplication(window) != ChatApplication.Chrome) return;
+            bool enabled = !settings.ChromeEnabled;
+            ToggleChrome(enabled);
+            ShowBalloon(localizer.Text(enabled ? UiText.ChromeHotkeyEnabled : UiText.ChromeHotkeyDisabled), ToolTipIcon.Info);
         }
 
         private void UpdateFocusHotkey(bool shouldBeActive)
@@ -453,6 +493,20 @@ namespace CodexKeyboardScroll
 
         private bool HandleKeyboardStroke(KeyboardStroke stroke)
         {
+            if (stroke.VirtualKey == 0x47 && (stroke.Flags & 0x20) != 0)
+            {
+                IntPtr target = NativeInput.GetForegroundWindow();
+                if (IsChromeToggleChord(stroke.VirtualKey, stroke.Flags, hotkeys.IsChromeToggleRegistered,
+                    NativeInput.IsShiftModifierDown(stroke.ShiftDown), NativeInput.IsKeyDown(0x11),
+                    NativeInput.IsKeyDown(0x5B) || NativeInput.IsKeyDown(0x5C),
+                    NativeInput.GetChatApplication(target) == ChatApplication.Chrome))
+                    chromeAltChordWindow = target;
+                else chromeAltChordWindow = IntPtr.Zero;
+            }
+            else if (!PrintableKeyClassifier.IsModifierKey(stroke.VirtualKey))
+            {
+                chromeAltChordWindow = IntPtr.Zero;
+            }
             // Registered navigation hotkeys have their own fresh focus check.
             // Avoid a second cross-process UIA query in the low-level hook.
             if (!pendingTranscriptFocus
@@ -542,6 +596,24 @@ namespace CodexKeyboardScroll
             }
             return NativeInput.GetChatApplication(window) == ChatApplication.Codex
                 && NativeInput.FocusComposerAndReplay(window, stroke);
+        }
+
+        internal static bool IsChromeToggleChord(uint key, uint flags, bool registered,
+            bool shift, bool control, bool windows, bool chromeForeground)
+        {
+            return key == 0x47 && (flags & 0x20) != 0 && registered
+                && !shift && !control && !windows && chromeForeground;
+        }
+
+        private bool HandleKeyboardRelease(KeyboardStroke stroke)
+        {
+            IntPtr target = chromeAltChordWindow;
+            chromeAltChordWindow = IntPtr.Zero;
+            if (target == IntPtr.Zero || target != NativeInput.GetForegroundWindow()
+                || NativeInput.GetChatApplication(target) != ChatApplication.Chrome
+                || NativeInput.IsShiftModifierDown(stroke.ShiftDown)
+                || NativeInput.IsKeyDown(0x5B) || NativeInput.IsKeyDown(0x5C)) return false;
+            return NativeInput.ReleaseAltWithoutMenu(target, stroke);
         }
 
         private void ToggleEnabled(bool enabled)

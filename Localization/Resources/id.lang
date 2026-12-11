@@ -52,3 +52,7 @@ UpdateFailureHttp=GitHub mengembalikan HTTP {0}
 UpdateFailureInvalidResponse=GitHub mengembalikan respons yang tidak valid
 UpdateFailureUnexpected=kesalahan internal tak terduga
 ErrorOpenLink=Tidak dapat membuka tautan di peramban default.
+
+ChromeHotkeyEnabled=Kontrol Chrome aktif
+ChromeHotkeyDisabled=Kontrol Chrome nonaktif
+ChromeHotkeyUnavailable=Alt+G tidak tersedia (Win32 {0}); mencoba lagi secara otomatis.

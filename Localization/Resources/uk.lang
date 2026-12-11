@@ -52,3 +52,7 @@ UpdateFailureHttp=GitHub повернув помилку HTTP {0}
 UpdateFailureInvalidResponse=GitHub повернув некоректну відповідь
 UpdateFailureUnexpected=неочікувана внутрішня помилка
 ErrorOpenLink=Не вдалося відкрити посилання у типовому браузері.
+
+ChromeHotkeyEnabled=Керування Chrome увімкнено
+ChromeHotkeyDisabled=Керування Chrome вимкнено
+ChromeHotkeyUnavailable=Alt+G недоступне (Win32 {0}); повторна спроба автоматично.

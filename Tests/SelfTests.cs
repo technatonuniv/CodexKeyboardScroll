@@ -19,6 +19,8 @@ namespace CodexKeyboardScroll
             int failures = 0;
             TestWindowLayout(ref failures);
             TestForegroundClickRoot(ref failures);
+            TestMenuTextAlignment(ref failures);
+            TestChromeToggleChord(ref failures);
             TestReplySelection(ref failures);
             TestClaudeComposerSelection(ref failures);
             TestClaudeCodeComposerSelection(ref failures);
@@ -50,6 +52,28 @@ namespace CodexKeyboardScroll
             TestIconResources(ref failures);
             TestWheelMessagePacking(ref failures);
             return failures;
+        }
+
+        private static void TestChromeToggleChord(ref int failures)
+        {
+            Check(ref failures, ScrollApplicationContext.IsChromeToggleChord(0x47, 0x20, true, false, false, false, true));
+            Check(ref failures, !ScrollApplicationContext.IsChromeToggleChord(0x47, 0, true, false, false, false, true));
+            Check(ref failures, !ScrollApplicationContext.IsChromeToggleChord(0x46, 0x20, true, false, false, false, true));
+            Check(ref failures, !ScrollApplicationContext.IsChromeToggleChord(0x47, 0x20, false, false, false, false, true));
+            Check(ref failures, !ScrollApplicationContext.IsChromeToggleChord(0x47, 0x20, true, true, false, false, true));
+            Check(ref failures, !ScrollApplicationContext.IsChromeToggleChord(0x47, 0x20, true, false, true, false, true));
+            Check(ref failures, !ScrollApplicationContext.IsChromeToggleChord(0x47, 0x20, true, false, false, true, true));
+            Check(ref failures, !ScrollApplicationContext.IsChromeToggleChord(0x47, 0x20, true, false, false, false, false));
+        }
+
+        private static void TestMenuTextAlignment(ref int failures)
+        {
+            TextFormatFlags shortcut = ModernMenuRenderer.MenuTextFlags(TextFormatFlags.Right, false);
+            Check(ref failures, (shortcut & TextFormatFlags.Right) == TextFormatFlags.Right);
+            Check(ref failures, (shortcut & TextFormatFlags.VerticalCenter) == TextFormatFlags.VerticalCenter);
+            TextFormatFlags rtl = ModernMenuRenderer.MenuTextFlags(TextFormatFlags.Right, true);
+            Check(ref failures, (rtl & TextFormatFlags.RightToLeft) == TextFormatFlags.RightToLeft);
+            Check(ref failures, (rtl & TextFormatFlags.Right) == TextFormatFlags.Right);
         }
 
         private static void TestForegroundClickRoot(ref int failures)
@@ -917,6 +941,7 @@ namespace CodexKeyboardScroll
                 view.ChromeEnabledChanged += delegate(bool value) { changes++; enabled = value; };
                 var item = (ToolStripMenuItem)view.Menu.Items["chromeEnabledItem"];
                 Check(ref failures, item.Text == "Chrome" && !item.Checked);
+                Check(ref failures, item.ShortcutKeyDisplayString == "Alt+G");
                 item.PerformClick();
                 Check(ref failures, item.Checked && enabled && changes == 1);
                 item.PerformClick();

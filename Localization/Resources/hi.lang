@@ -52,3 +52,7 @@ UpdateFailureHttp=GitHub ने HTTP {0} लौटाया
 UpdateFailureInvalidResponse=GitHub से अमान्य प्रतिक्रिया मिली
 UpdateFailureUnexpected=अनपेक्षित आंतरिक त्रुटि
 ErrorOpenLink=डिफ़ॉल्ट ब्राउज़र में लिंक नहीं खोला जा सका।
+
+ChromeHotkeyEnabled=Chrome नियंत्रण चालू है
+ChromeHotkeyDisabled=Chrome नियंत्रण बंद है
+ChromeHotkeyUnavailable=Alt+G उपलब्ध नहीं है (Win32 {0}); अपने आप फिर कोशिश होगी।

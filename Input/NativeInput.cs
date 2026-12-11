@@ -338,6 +338,21 @@ namespace CodexKeyboardScroll
                 && !IsKeyDown(0x12) && !IsKeyDown(0x46);
         }
 
+        internal static bool ReleaseAltWithoutMenu(IntPtr window, KeyboardStroke alt)
+        {
+            if (window == IntPtr.Zero || window != GetForegroundWindow() || IsKeyDown(0x11)) return false;
+            var control = new KeyboardStroke(0x11, 0, 0, false, 0);
+            Input[] inputs = { KeyboardInput(control, false), KeyboardInput(alt, true), KeyboardInput(control, true) };
+            uint inserted = SendInput((uint)inputs.Length, inputs, Marshal.SizeOf(typeof(Input)));
+            if (inserted > 0 && inserted < inputs.Length)
+            {
+                Input[] releaseControl = { KeyboardInput(control, true) };
+                SendInput(1, releaseControl, Marshal.SizeOf(typeof(Input)));
+            }
+            // If Alt-up was inserted, suppress the original to avoid a duplicate.
+            return inserted >= 2;
+        }
+
         internal static bool DismissMenuMode(IntPtr window)
         {
             if (window == IntPtr.Zero || window != GetForegroundWindow()) return false;
@@ -346,7 +361,7 @@ namespace CodexKeyboardScroll
             return SendInput((uint)inputs.Length, inputs, Marshal.SizeOf(typeof(Input))) == (uint)inputs.Length;
         }
 
-        private static bool IsKeyDown(int virtualKey)
+        internal static bool IsKeyDown(int virtualKey)
         {
             return (GetAsyncKeyState(virtualKey) & 0x8000) != 0;
         }

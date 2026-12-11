@@ -16,15 +16,17 @@ namespace CodexKeyboardScroll
         private const uint VkRightShift = 0xA1;
 
         private readonly Func<KeyboardStroke, bool> handler;
+        private readonly Func<KeyboardStroke, bool> releaseHandler;
         private readonly HookProc hookProc;
         private readonly HashSet<uint> suppressedKeyUps = new HashSet<uint>();
         private IntPtr hook;
         private bool shiftDown;
         private uint shiftVirtualKey;
 
-        internal KeyboardHook(Func<KeyboardStroke, bool> handler, out int win32Error)
+        internal KeyboardHook(Func<KeyboardStroke, bool> handler, Func<KeyboardStroke, bool> releaseHandler, out int win32Error)
         {
             this.handler = handler;
+            this.releaseHandler = releaseHandler;
             hookProc = HookCallback;
             hook = SetWindowsHookEx(WhKeyboardLl, hookProc, GetModuleHandle(null), 0);
             win32Error = hook == IntPtr.Zero ? Marshal.GetLastWin32Error() : 0;
@@ -60,6 +62,11 @@ namespace CodexKeyboardScroll
                     if (keyUp && suppressedKeyUps.Remove(data.VirtualKey))
                     {
                         return new IntPtr(1);
+                    }
+                    if (keyUp && (data.VirtualKey == 0x12 || data.VirtualKey == 0xA4 || data.VirtualKey == 0xA5))
+                    {
+                        var released = new KeyboardStroke(data.VirtualKey, data.ScanCode, data.Flags, shiftDown, shiftVirtualKey);
+                        if (releaseHandler(released)) return new IntPtr(1);
                     }
                     if (keyDown)
                     {

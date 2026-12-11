@@ -52,3 +52,7 @@ UpdateFailureHttp=GitHub에서 HTTP {0}을 반환했습니다
 UpdateFailureInvalidResponse=GitHub에서 잘못된 응답을 반환했습니다
 UpdateFailureUnexpected=예기치 않은 내부 오류
 ErrorOpenLink=기본 브라우저에서 링크를 열 수 없습니다.
+
+ChromeHotkeyEnabled=Chrome 제어 켜짐
+ChromeHotkeyDisabled=Chrome 제어 꺼짐
+ChromeHotkeyUnavailable=Alt+G를 사용할 수 없습니다(Win32 {0}). 자동으로 다시 시도합니다.

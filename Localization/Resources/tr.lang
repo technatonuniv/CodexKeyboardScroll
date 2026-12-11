@@ -52,3 +52,7 @@ UpdateFailureHttp=GitHub HTTP {0} döndürdü
 UpdateFailureInvalidResponse=GitHub geçersiz bir yanıt döndürdü
 UpdateFailureUnexpected=beklenmeyen dahili hata
 ErrorOpenLink=Bağlantı varsayılan tarayıcıda açılamadı.
+
+ChromeHotkeyEnabled=Chrome kontrolü açıldı
+ChromeHotkeyDisabled=Chrome kontrolü kapatıldı
+ChromeHotkeyUnavailable=Alt+G kullanılamıyor (Win32 {0}); otomatik olarak yeniden denenecek.

@@ -52,3 +52,7 @@ UpdateFailureHttp=GitHub a renvoyé HTTP {0}
 UpdateFailureInvalidResponse=GitHub a renvoyé une réponse non valide
 UpdateFailureUnexpected=erreur interne inattendue
 ErrorOpenLink=Impossible d'ouvrir le lien dans le navigateur par défaut.
+
+ChromeHotkeyEnabled=Contrôle de Chrome activé
+ChromeHotkeyDisabled=Contrôle de Chrome désactivé
+ChromeHotkeyUnavailable=Alt+G indisponible (Win32 {0}) ; nouvelle tentative automatique.

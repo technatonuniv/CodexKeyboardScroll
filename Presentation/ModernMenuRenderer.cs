@@ -59,13 +59,7 @@ namespace CodexKeyboardScroll
             // ToolStrip's text rectangle shifts with check and submenu margins. Centering
             // against the full row keeps every label aligned regardless of those margins.
             bool rightToLeft = e.ToolStrip.RightToLeft == RightToLeft.Yes;
-            TextFormatFlags flags = TextFormatFlags.VerticalCenter
-                | TextFormatFlags.SingleLine
-                | TextFormatFlags.NoPadding
-                | TextFormatFlags.EndEllipsis
-                | (rightToLeft
-                    ? TextFormatFlags.Right | TextFormatFlags.RightToLeft
-                    : TextFormatFlags.Left);
+            TextFormatFlags flags = MenuTextFlags(e.TextFormat, rightToLeft);
             Color textColor = e.Item.Enabled
                 ? e.Item.ForeColor
                 : SystemColors.GrayText;
@@ -81,6 +75,16 @@ namespace CodexKeyboardScroll
                 textBounds,
                 textColor,
                 flags);
+        }
+
+        internal static TextFormatFlags MenuTextFlags(TextFormatFlags original, bool rightToLeft)
+        {
+            // Preserve WinForms' per-part alignment: shortcut text is right-aligned,
+            // while the item label uses its own alignment and text rectangle.
+            return (original & ~TextFormatFlags.Bottom)
+                | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine
+                | TextFormatFlags.NoPadding | TextFormatFlags.EndEllipsis
+                | (rightToLeft ? TextFormatFlags.RightToLeft : 0);
         }
 
         protected override void OnRenderSeparator(ToolStripSeparatorRenderEventArgs e)
